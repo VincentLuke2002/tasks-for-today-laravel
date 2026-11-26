@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+
+#[Fillable(['title', 'status', 'task_date'])]
+class Task extends Model
+{
+    protected function casts(): array
+    {
+        return ['task_date' => 'date'];
+    }
+
+    public function scopeToday(Builder $query): Builder
+    {
+        return $query->whereDate('task_date', today());
+    }
+}
